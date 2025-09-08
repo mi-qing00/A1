@@ -1,16 +1,77 @@
+:root{
+    --background: #0b1022;
+    --text: #e5e7eb;
+    --border: #22304a;
+}
+
+main{
+    width: 100%;
+    margin: 12px auto;
+    padding: 0 12px;
+}
+
 body{
     margin:0; 
     font-family: ui-sans-serif, Arial; 
     color:var(--text); 
     background: linear-gradient(180deg, #0b1022, #0a0f1b);
-    color: #fff;
 }
 
 .body{
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: space-around;
     align-items: flex-start;
     width: 100%;
     height: 100%;
+}
+.body-left{
+    margin-left: 20px;
+}
+
+.body-right{
+    margin-right: 10px;
+}
+.addClassForm{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.addClassForm label{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: medium;
+    color: var(--text);
+}
+
+.addClassForm input, .addClassForm select{
+    width: 90%;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .55rem .75rem;
+    background-color: transparent;
+}
+
+.addClassForm input:focus, .addClassForm select:focus{
+    outline: none;
+    border: 1px solid var(--text);
+}
+
+.btn{
+    background: #334155;
+    color: var(--text);
+    border: none;
+    border-radius: 8px;
+    padding: .55rem .75rem;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.btn:hover{
+    background: #1e293b;
 }

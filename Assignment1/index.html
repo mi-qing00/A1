@@ -42,12 +42,54 @@
 
             <section aria-label="Add Class">
                 <h2>Add Class</h2>
-                <form id="addClassForm">
-                    <label>Code</label>
-                    <input name="code" type="text" placeholder="INFO 6150" />
+                <form class="addClassForm">
+                    <label>Course Code
+                        <input name="code" type="text" list="courseCodeList"
+                    placeholder="e.g.INFO 6150" required/>
+                    </label>
+                    
+                    <datalist id="courseCodeList">
+                        <option value="INFO 6150">
+                        <option value="CSYE 6200">
+                        <option value="DAMG 6210">
+                        <option value="CSYE 6205">
+                        <option value="CSYE 7280">
+                    </datalist>
+
+                    <label>Course Title
+                        <input name="title" type="text"/>
+                    </label>
+                    
+
+                    <label>Location
+                        <input name="where" type="text" placeholder="e.g. Shillman 105" required/>
+                    </label>
+
+                    <label>Day
+                        <select name="day" required>
+                            <option value="Mon">Monday</option>
+                            <option value="Tue">Tuesday</option>
+                            <option value="Wed">Wednesday</option>
+                            <option value="Thu">Thursday</option>
+                            <option value="Fri">Friday</option>
+                        </select>
+                    </label>
+                    
+
+                    <label>Start Time
+                        <input name="start" type="time"required/>
+                    </label>
+
+                    <label>End Time
+                        <input name="end" type="time" required/>
+                    </label>
+
+                    <label>Color
+                        <input type="color" id="favcolor" name="favcolor" value="#ff0000">
+                    </label>
                 </form>
 
-                <button>Add</button>
+                <button class="btn" type="submit">Add</button>
             </section>
         </div>
 
