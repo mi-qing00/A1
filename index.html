@@ -10,26 +10,72 @@
     <!-- Header and login section -->
     <header>
         <h1>MyTimetable</h1>
-        
     </header>
 
-    <div class="nav">
-        <!-- todo: add navigation section -->
+    <div class="login">
+        <!-- todo: add login section -->
+        <label>Email
+            <input name="email" type="email" placeholder="you@northeastern.edu" />
+        </label>
+
+        <label>Password
+            <input name="password" type="password" placeholder="••••••••" />
+        </label>
+
+        <button>Login</button>
     </div>
 
-    <div class="container">
+    <div class="body">
         <!-- column 1: table view of existing classes. and form for adding new classes -->
-        
+        <div class="body-left">
+            <section aria-label="Class List">
+                <h2>Classes</h2>
+                <table class="class-table">
+                    <thead>
+                    <tr>
+                        <th>Code</th><th>Title</th><th>Location</th><th>Day</th><th>Start</th><th>End</th>
+                    </tr>
+                    </thead>
+                    <tbody id="classTableBody"></tbody>
+                </table>
+            </section>
+
+            <section aria-label="Add Class">
+                <h2>Add Class</h2>
+                <form id="addClassForm">
+                    <label>Code</label>
+                    <input name="code" type="text" placeholder="INFO 6150" />
+                </form>
+
+                <button>Add</button>
+            </section>
+        </div>
 
         <!-- column 2: aside. mobile timetable display-->
         <!-- legend, timetable, and button to export as jpg -->
+        
+        <div class="body-right">
+            <div class="legend">
+                <!-- todo: add legend -->
+                <!-- <button class="export-btn" aria-label="Export as JPG">Export</button> -->
+            </div>
+            <article class="timetable-card" aria-label="Weekly Timetable"></article>
+                <h2>Weekly Timetable</h2>
+                <div class="timetable-grid" id="timetableGrid">
+                    <!-- todo: add timetable grid -->
+                </div>
+            
+            </article>
+        </div>
     </div>
 
     <div class="help">
         
     </div>
+
     <div class="footer">
         <!-- contacts -->
+        <p>Contact: <a href="tel:+16175551234">+1 (617) 555‑1234</a> · <a href="mailto:mi.qi@northeastern.edu">mi.qi@northeastern.edu</a></p>
     </div>
     </header>
 </body>
