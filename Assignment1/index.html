@@ -38,114 +38,115 @@
         <button>Login</button>
     </div>
 
-    <div class="body">
-        <!-- column 1: table view of existing classes. and form for adding new classes -->
-        <div class="body-left">
-            <section aria-label="Class List">
-                <h2>Classes</h2>
-                <table class="class-table">
-                    <thead>
-                    <tr>
-                        <th>Code</th><th>Title</th><th>Location</th><th>Day</th><th>Start</th><th>End</th>
-                    </tr>
-                    </thead>
-                    <tbody id="classTableBody"></tbody>
-                </table>
-            </section>
-
-            <div class="addClassContainer"> 
-                <section aria-label="Add Class">
-                    <h2>Add A Class</h2>
-                    <form class="addClassForm">
-                        <label>Course Code
-                            <input name="code" type="text" list="courseCodeList"
-                        placeholder="e.g.INFO 6150" required/>
-                        </label>
+    <div class="flex-container">
+        <div class="container" id="left-column">
+            <div class="course-form-container" id="left-column">
+                <form class="course-form" id="courseForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="course_code">Course Code</label>
+                            <input type="text" id="course_code" name="course_code" placeholder="e.g., CS101" required>
+                        </div>
                         
-                        <datalist id="courseCodeList">
-                            <option value="INFO 6150">
-                            <option value="CSYE 6200">
-                            <option value="DAMG 6210">
-                            <option value="CSYE 6205">
-                            <option value="CSYE 7280">
-                        </datalist>
-
-                        <label>Course Title
-                            <input name="title" type="text"/>
-                        </label>
+                        <div class="form-group">
+                            <label for="title">Course Title</label>
+                            <input type="text" id="title" name="title" placeholder="e.g., Introduction to Programming" required>
+                        </div>
                         
-
-                        <label>Location
-                            <input name="where" type="text" placeholder="e.g. Shillman 105" required/>
-                        </label>
-
-                        <label>Day
-                            <select name="day" required>
-                                <option value="Mon">Monday</option>
-                                <option value="Tue">Tuesday</option>
-                                <option value="Wed">Wednesday</option>
-                                <option value="Thu">Thursday</option>
-                                <option value="Fri">Friday</option>
-                                <option value="Sat">Saturday</option>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" name="location" placeholder="e.g., Room 101" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="day">Day</label>
+                            <select id="day" name="day" required>
+                                <option value="">Select day</option>
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
                             </select>
-                        </label>
+                        </div>
                         
-
-                        <label>Start Time
-                            <input name="start" type="time"required/>
-                        </label>
-
-                        <label>End Time
-                            <input name="end" type="time" required/>
-                        </label>
-
-                        <label>Color
-                            <input type="color" id="favcolor" name="favcolor" value="#ff0000">
-                        </label>
-                    </form>
-
-                    <button class="btn" type="submit">Add</button>
-                </section>
+                        <div class="form-group">
+                            <label for="start_time">Start Time</label>
+                            <input type="time" id="start_time" name="start_time" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="end_time">End Time</label>
+                            <input type="time" id="end_time" name="end_time" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group color-group">
+                        <label for="color">Color Theme</label>
+                        <select id="color" name="color">
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="purple">Purple</option>
+                            <option value="orange">Orange</option>
+                            <option value="pink">Pink</option>
+                            <option value="indigo">Indigo</option>
+                            <option value="red">Red</option>
+                            <option value="teal">Teal</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <span class="btn-icon">+</span>
+                        Add Course
+                    </button>
+                </form>
+            </div>
+            
+            <div class="course-list-container">
+                <h2>Course List</h2>
+                <div class="course-list" id="courseList">
+                    <p class="empty-message">No courses yet, please add courses</p>
+                </div>
             </div>
         </div>
 
-        <!-- column 2: aside. mobile timetable display-->
-        <!-- legend, timetable, and button to export as jpg -->
-        
-        <div class="body-right">
-            <aside>
-                <div class="legend">
-                    <!-- todo: add legend -->
-                    <!-- <button class="export-btn" aria-label="Export as JPG">Export</button> -->
+        <div class="container" id="right-column">
+            <div class="timetable-container">
+                <div class="timetable-header-section">
+                    <h2>My Timetable</h2>
+                    <button class="settings-btn" id="settingsBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="settings-icon">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                        Settings
+                    </button>
                 </div>
-            </aside>
-            <aside>
-                <h2>Weekly Timetable</h2>
-                <article class="timetable-card" aria-label="Weekly Timetable">
-                    
-                    <div class="timetable-grid" id="timetable" role="table">
-                        <div class="header-days" role="rowgroup">
-                            <div role="columnheader"></div>
-                            <div role="columnheader">Mon</div>
-                            <div role="columnheader">Tue</div>
-                            <div role="columnheader">Wed</div>
-                            <div role="columnheader">Thu</div>
-                            <div role="columnheader">Fri</div>
-                            <div role="columnheader">Sat</div>
-                        </div>
-                        <div class="grid-row" role="rowgroup">
-                            <div class="hours"></div>
-                            <div class="grid-cell" day="Mon"></div>
-                            <div class="grid-cell" day="Tue"></div>
-                            <div class="grid-cell" day="Wed"></div>
-                            <div class="grid-cell" day="Thu"></div>
-                            <div class="grid-cell" day="Fri"></div>
-                            <div class="grid-cell" day="Sat"></div>
-                        </div>
-                    </div>
                 
-                </article>
-            </aside>
+                <!-- todo: addSettings Panel -->
+                
+                <div class="timetable" id="timetable">
+                    <div class="timetable-header">
+                        <div class="time-column">Time</div>
+                        <div class="day-column">Mon</div>
+                        <div class="day-column">Tue</div>
+                        <div class="day-column">Wed</div>
+                        <div class="day-column">Thu</div>
+                        <div class="day-column">Fri</div>
+                        <div class="day-column">Sat</div>
+                    </div>
+                    <div class="timetable-grid" id="timetableGrid">
+                        <div class="time-axis" id="timeAxis"></div>
+                        <div class="day-column" data-day="Monday"></div>
+                        <div class="day-column" data-day="Tuesday"></div>
+                        <div class="day-column" data-day="Wednesday"></div>
+                        <div class="day-column" data-day="Thursday"></div>
+                        <div class="day-column" data-day="Friday"></div>
+                        <div class="day-column" data-day="Saturday"></div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
