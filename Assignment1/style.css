@@ -86,83 +86,115 @@ main{
     display: none;
 }
 
-body{
-    margin:0; 
-    font-family: ui-sans-serif, Arial; 
-    color:var(--text); 
-    background: var(--background);
-}
+/* flex container styles */
 
-.body{
+.flex-container {
     display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: flex-start;
-    width: 100%;
-    height: 100%;
-}
-.body-left{
-    margin-left: 20px;
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing);
 }
 
-.body-right{
-    margin-left: 10px;
-    margin-right: 10px;
+.container {
+    flex: 1;
+    padding: 0;
 }
 
-.addClassContainer{
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 0px 10px 10px 10px;
-    background-color: var(--panel);
+#left-column {
+    max-width: 500px;
+    flex: 0 0 500px;
 }
 
-.addClassForm{
+#right-column {
+    flex: 1;
+    min-width: 0;
+}
+
+/* form styles */
+.course-form-container {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.course-form h2 {
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.form-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 5px;
-    margin-top: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
 }
 
-.addClassForm label{
+.form-group {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    font-size: medium;
-    color: var(--text);
-    margin-right: 10px;
+    gap: 0.5rem;
 }
 
-.addClassForm input, .addClassForm select{
-    width: 90%;
-    color: var(--text);
+.form-group label {
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+}
+
+.form-group input,
+.form-group select {
+    padding: 0.75rem;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: .55rem .75rem;
-    background-color: transparent;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background-color: var(--surface);
 }
 
-.addClassForm input:focus, .addClassForm select:focus{
+.form-group input:focus,
+.form-group select:focus {
     outline: none;
-    border: 1px solid var(--text);
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
-.btn{
-    background: var(--button);
-    color: var(--white);
+.color-group {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+}
+
+.submit-btn {
+    background-color: var(--primary-color);
+    color: white;
     border: none;
-    border-radius: 8px;
-    padding: .55rem .75rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 500;
     cursor: pointer;
-    margin-top: 10px;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    justify-content: center;
+}
+
+.submit-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-icon {
+    font-size: 1.25rem;
     font-weight: bold;
-    transition: background-color 0.2s ease;
 }
 
-.btn:hover{
-    background: #2563eb;
-}
-
+/* timetable styles */
 .timetable-card{
     border: 1px solid var(--border);
     border-radius: 16px;
