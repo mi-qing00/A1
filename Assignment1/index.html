@@ -8,8 +8,21 @@
 </head>
 <body>
     <!-- Header and login section -->
-    <header>
-        <h1>MyTimetable</h1>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo-icon">
+                    <img src="school_40dp_FFFFFF_FILL0_wght400_GRAD0_opsz40.svg" alt="MyTimetable Logo">
+            </div>
+            <div class="header-text">
+                <h1 class="app-title">MyTimetable</h1>
+                <p class="welcome-message">Welcome back! Organize your academic schedule beautifully</p>
+            </div>
+            </div>
+            <div class="header-right">
+                <!-- todo: add login section -->
+            </div>
+        </div>
     </header>
 
     <div class="login">
@@ -40,74 +53,99 @@
                 </table>
             </section>
 
-            <section aria-label="Add Class">
-                <h2>Add Class</h2>
-                <form class="addClassForm">
-                    <label>Course Code
-                        <input name="code" type="text" list="courseCodeList"
-                    placeholder="e.g.INFO 6150" required/>
-                    </label>
-                    
-                    <datalist id="courseCodeList">
-                        <option value="INFO 6150">
-                        <option value="CSYE 6200">
-                        <option value="DAMG 6210">
-                        <option value="CSYE 6205">
-                        <option value="CSYE 7280">
-                    </datalist>
+            <div class="addClassContainer"> 
+                <section aria-label="Add Class">
+                    <h2>Add A Class</h2>
+                    <form class="addClassForm">
+                        <label>Course Code
+                            <input name="code" type="text" list="courseCodeList"
+                        placeholder="e.g.INFO 6150" required/>
+                        </label>
+                        
+                        <datalist id="courseCodeList">
+                            <option value="INFO 6150">
+                            <option value="CSYE 6200">
+                            <option value="DAMG 6210">
+                            <option value="CSYE 6205">
+                            <option value="CSYE 7280">
+                        </datalist>
 
-                    <label>Course Title
-                        <input name="title" type="text"/>
-                    </label>
-                    
+                        <label>Course Title
+                            <input name="title" type="text"/>
+                        </label>
+                        
 
-                    <label>Location
-                        <input name="where" type="text" placeholder="e.g. Shillman 105" required/>
-                    </label>
+                        <label>Location
+                            <input name="where" type="text" placeholder="e.g. Shillman 105" required/>
+                        </label>
 
-                    <label>Day
-                        <select name="day" required>
-                            <option value="Mon">Monday</option>
-                            <option value="Tue">Tuesday</option>
-                            <option value="Wed">Wednesday</option>
-                            <option value="Thu">Thursday</option>
-                            <option value="Fri">Friday</option>
-                        </select>
-                    </label>
-                    
+                        <label>Day
+                            <select name="day" required>
+                                <option value="Mon">Monday</option>
+                                <option value="Tue">Tuesday</option>
+                                <option value="Wed">Wednesday</option>
+                                <option value="Thu">Thursday</option>
+                                <option value="Fri">Friday</option>
+                                <option value="Sat">Saturday</option>
+                            </select>
+                        </label>
+                        
 
-                    <label>Start Time
-                        <input name="start" type="time"required/>
-                    </label>
+                        <label>Start Time
+                            <input name="start" type="time"required/>
+                        </label>
 
-                    <label>End Time
-                        <input name="end" type="time" required/>
-                    </label>
+                        <label>End Time
+                            <input name="end" type="time" required/>
+                        </label>
 
-                    <label>Color
-                        <input type="color" id="favcolor" name="favcolor" value="#ff0000">
-                    </label>
-                </form>
+                        <label>Color
+                            <input type="color" id="favcolor" name="favcolor" value="#ff0000">
+                        </label>
+                    </form>
 
-                <button class="btn" type="submit">Add</button>
-            </section>
+                    <button class="btn" type="submit">Add</button>
+                </section>
+            </div>
         </div>
 
         <!-- column 2: aside. mobile timetable display-->
         <!-- legend, timetable, and button to export as jpg -->
         
         <div class="body-right">
-            <div class="legend">
-                <!-- todo: add legend -->
-                <!-- <button class="export-btn" aria-label="Export as JPG">Export</button> -->
-            </div>
-            <article class="timetable-card" aria-label="Weekly Timetable"></article>
-                <h2>Weekly Timetable</h2>
-                <div class="timetable-grid" id="timetableGrid">
-                    <!-- todo: add timetable grid -->
+            <aside>
+                <div class="legend">
+                    <!-- todo: add legend -->
+                    <!-- <button class="export-btn" aria-label="Export as JPG">Export</button> -->
                 </div>
-            
-            </article>
+            </aside>
+            <aside>
+                <h2>Weekly Timetable</h2>
+                <article class="timetable-card" aria-label="Weekly Timetable">
+                    
+                    <div class="timetable-grid" id="timetable" role="table">
+                        <div class="header-days" role="rowgroup">
+                            <div role="columnheader"></div>
+                            <div role="columnheader">Mon</div>
+                            <div role="columnheader">Tue</div>
+                            <div role="columnheader">Wed</div>
+                            <div role="columnheader">Thu</div>
+                            <div role="columnheader">Fri</div>
+                            <div role="columnheader">Sat</div>
+                        </div>
+                        <div class="grid-row" role="rowgroup">
+                            <div class="hours"></div>
+                            <div class="grid-cell" day="Mon"></div>
+                            <div class="grid-cell" day="Tue"></div>
+                            <div class="grid-cell" day="Wed"></div>
+                            <div class="grid-cell" day="Thu"></div>
+                            <div class="grid-cell" day="Fri"></div>
+                            <div class="grid-cell" day="Sat"></div>
+                        </div>
+                    </div>
+                
+                </article>
+            </aside>
         </div>
     </div>
 
