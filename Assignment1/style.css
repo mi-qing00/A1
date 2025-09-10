@@ -2,8 +2,8 @@
     --primary-color: #3b82f6;
     --primary-hover: #2563eb;
     --secondary-color: #6599eeec;
-    --background: #f8fafc;
-    --surface: #ffffff;
+    --background: #e4eef8;
+    --surface: #f8fafc;
     --text-primary: #1e293b;
     --text-secondary: #64748b;
     --border: #e2e8f0;
@@ -124,7 +124,7 @@ body {
     border-radius: var(--radius);
     font-size: 1rem;
     transition: border-color 0.2s, box-shadow 0.2s;
-    background-color: var(--surface);
+    background-color: white;
 }
 
 .login input:focus {
@@ -232,7 +232,7 @@ body {
     border-radius: var(--radius);
     font-size: 1rem;
     transition: border-color 0.2s, box-shadow 0.2s;
-    background-color: var(--surface);
+    background-color: white;
 }
 
 .form-group input:focus,
@@ -407,7 +407,7 @@ body {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     font-size: 1rem;
-    background-color: var(--surface);
+    background-color: white;
     color: var(--text-primary);
     transition: border-color 0.2s, box-shadow 0.2s;
 }
