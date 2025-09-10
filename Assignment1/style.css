@@ -112,7 +112,7 @@ body {
 }
 
 #left-column {
-    max-width: 500px;
+    max-width: 400px;
     flex: 0 0 500px;
 }
 
@@ -148,6 +148,20 @@ body {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    grid-column: 1 / -1;
+}
+
+.form-row .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
 }
 
 .form-group label {
@@ -292,4 +306,90 @@ body {
 .settings-icon {
     width: 20px;
     height: 20px;
+}
+
+/* timetable */
+.timetable {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+    max-width: 100%;
+    width: 100%;
+}
+
+.timetable-header {
+    display: grid;
+    grid-template-columns: 80px repeat(6, 1fr);
+    background-color: #f1f5f9;
+    border-bottom: 2px solid var(--border);
+}
+
+.time-column {
+    padding: 1rem 0.5rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-right: 1px solid var(--border);
+    background-color: #e2e8f0;
+    padding-left: 1rem;
+}
+
+.timetable-header .day-column {
+    padding: 1rem 0.5rem;
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-right: 1px solid var(--border);
+}
+
+.timetable-grid .day-column {
+    padding: 0;
+    border-right: 1px solid var(--border);
+}
+
+.timetable-header .day-column:last-child,
+.timetable-grid .day-column:last-child {
+    border-right: none;
+}
+
+.timetable-grid {
+    display: grid;
+    grid-template-columns: 80px repeat(6, 1fr);
+    position: relative;
+    height: calc(100% - 60px); /* 减去头部高度 */
+}
+
+.time-axis {
+    background-color: #f8fafc;
+    border-right: 2px solid var(--border);
+    padding: 0;
+}
+
+.time-slot {
+    height: calc(100% / var(--time-slots, 13)); /* 默认13个时间槽 */
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    min-height: 40px; /* 最小高度确保可读性 */
+}
+
+.day-column {
+    position: relative;
+    border-right: 1px solid var(--border);
+}
+
+.day-column:last-child {
+    border-right: none;
+}
+
+.day-slot {
+    height: calc(100% / var(--time-slots, 13)); /* 与time-slot保持一致 */
+    border-bottom: 1px dashed #cbd5e1;
+    position: relative;
+    min-height: 40px; /* 最小高度确保可读性 */
 }
