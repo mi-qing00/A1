@@ -138,7 +138,7 @@
                         <div class="course-info">
                             <div class="course-header">
                                 
-                                <div class="course-code-tag" style="background-color: #C0EEE4; color: #2d5a4a; border-color: #a8d5c4;">CSYE 6200</div>
+                                <div class="course-code-tag" style="background-color: #B6E2A1; color: #2d5a4a; border-color: #a8d5c4;">CSYE 6200</div>
                             </div>
                             <h4>Object-Oriented Design</h4>
                             <p class="course-details">Hayden Hall 221 • Monday 1:35 PM - 4:55 PM</p>
@@ -150,7 +150,7 @@
                             <div class="course-header">
                                 
                                 
-                                <div class="course-code-tag" style="background-color: #FF9E9E; color: #8b2635; border-color: #ffb3b3;">ENCP 6000</div>
+                                <div class="course-code-tag" style="background-color: #FEBE8C; color: #7a4821; border-color: #f5c097;">ENCP 6000</div>
                             </div>
                             <h4>Career Management for Engineers</h4>
                             <p class="course-details">Behrakis 030 • Friday 1:35 PM - 3:15 PM</p>
@@ -161,10 +161,20 @@
                         <div class="course-info">
                             <div class="course-header">
                                 
-                                <div class="course-code-tag" style="background-color: #B6E2A1; color: #4a6b3a; border-color: #9dd47a;">INFO 6150</div>
+                                <div class="course-code-tag" style="background-color: #F7A4A4; color: #8b2635; border-color: #ffb3b3;">INFO 6150</div>
                             </div>
                             <h4>Web Design & UX Engineering</h4>
                             <p class="course-details">Shillman 105 • Saturday 1:00 PM - 4:30 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="course-item">
+                        <div class="course-info">
+                            <div class="course-header">
+                                <div class="course-code-tag" style="background-color: #87CEEB; color: #1e4a5f; border-color: #6bb6d6;">CSYE 6220</div>
+                            </div>
+                            <h4>Software Engineering</h4>
+                            <p class="course-details">Behrakis Health Sciences Cntr 315 • Wednesday & Friday 11:45 AM - 1:25 PM</p>
                         </div>
                     </div>
                 </div>
@@ -182,7 +192,7 @@
                 </div>
                 
                 <!-- Settings Panel -->
-                <aside class="settings-panel" id="settingsPanel" style="display: none;">
+                <aside class="settings-panel" id="settingsPanel" style="display: block;">
                     <div class="settings-content">
                         <h3>Timetable Settings</h3>
                         <div class="settings-form">
@@ -219,7 +229,8 @@
                     </div>
                 </aside>
                 
-                <div class="timetable" id="timetable">
+                <!-- Timetable Header Container -->
+                <div class="timetable-header-container">
                     <div class="timetable-header">
                         <div class="time-column">Time</div>
                         <div class="day-column">Mon</div>
@@ -229,14 +240,92 @@
                         <div class="day-column">Fri</div>
                         <div class="day-column">Sat</div>
                     </div>
-                    <div class="timetable-grid" id="timetableGrid">
-                        <div class="time-axis" id="timeAxis"></div>
-                        <div class="day-column" data-day="Monday"></div>
-                        <div class="day-column" data-day="Tuesday"></div>
-                        <div class="day-column" data-day="Wednesday"></div>
-                        <div class="day-column" data-day="Thursday"></div>
-                        <div class="day-column" data-day="Friday"></div>
-                        <div class="day-column" data-day="Saturday"></div>
+                </div>
+                
+                <!-- Timetable Grid Container -->
+                <div class="timetable-grid-container">
+                    <div class="timetable" id="timetable">
+                        <div class="timetable-grid" id="timetableGrid">
+                            <div class="time-axis" id="timeAxis">
+                                <div class="time-slot">8:00 AM</div>
+                                <div class="time-slot">9:00 AM</div>
+                                <div class="time-slot">10:00 AM</div>
+                                <div class="time-slot">11:00 AM</div>
+                                <div class="time-slot">12:00 PM</div>
+                                <div class="time-slot">1:00 PM</div>
+                                <div class="time-slot">2:00 PM</div>
+                                <div class="time-slot">3:00 PM</div>
+                                <div class="time-slot">4:00 PM</div>
+                                <div class="time-slot">5:00 PM</div>
+                                <!-- <div class="time-slot">6:00 PM</div> -->
+                            </div>
+                            
+                            <div class="day-column" data-day="Monday">
+                                <div class="course-block" style="background-color: #B6E2A1; top: 55.83%; height: 33.33%;">
+                                    <div class="course-block-content">
+                                        <div class="course-code">CSYE 6200</div>
+                                        <div class="course-title">Object-Oriented Design</div>
+                                        <div class="course-details">
+                                            <div class="course-location">Hayden Hall 221</div>
+                                            <div class="course-time">1:35 PM - 4:55 PM</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="day-column" data-day="Tuesday"></div>
+                            
+                            <div class="day-column" data-day="Wednesday">
+                                <div class="course-block" style="background-color: #87CEEB; top: 37.5%; height: 16.67%;">
+                                    <div class="course-block-content">
+                                        <div class="course-code">CSYE 6220</div>
+                                        <div class="course-title">Software Engineering</div>
+                                        <div class="course-details">
+                                            <div class="course-location">Behrakis 315</div>
+                                            <div class="course-time">11:45 AM - 1:25 PM</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="day-column" data-day="Thursday"></div>
+                            
+                            <div class="day-column" data-day="Friday">
+                                <div class="course-block" style="background-color: #FEBE8C; top: 55.83%; height: 16.67%;">
+                                    <div class="course-block-content">
+                                        <div class="course-code">ENCP 6000</div>
+                                        <div class="course-title">Career Management for Engineers</div>
+                                        <div class="course-details">
+                                            <div class="course-location">Behrakis 030</div>
+                                            <div class="course-time">1:35 PM - 3:15 PM</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="course-block" style="background-color: #87CEEB; top: 37.5%; height: 16.67%;">
+                                    <div class="course-block-content">
+                                        <div class="course-code">CSYE 6220</div>
+                                        <div class="course-title">Software Engineering</div>
+                                        <div class="course-details">
+                                            <div class="course-location">Behrakis 315</div>
+                                            <div class="course-time">11:45 AM - 1:25 PM</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="day-column" data-day="Saturday">
+                                <div class="course-block" style="background-color: #F7A4A4; top: 50%; height: 35%;">
+                                    <div class="course-block-content">
+                                        <div class="course-code">INFO 6150</div>
+                                        <div class="course-title">Web Design & UX Engineering</div>
+                                        <div class="course-details">
+                                            <div class="course-location">Shillman 105</div>
+                                            <div class="course-time">1:00 PM - 4:30 PM</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
