@@ -17,14 +17,14 @@
 - [:white_check_mark:] Include text input field
 - [:white_check_mark:] Include email input field
 - [:white_check_mark:] Include password input field
-- [ ] Add a datalist for suggestions
+- [:white_check_mark:] Add a datalist for suggestions
 
 ## 5. Images
 - [ ] Use `<figure>` element
 - [ ] Add `<figcaption>` for the figure
 
 ## 6. Hyperlink
-- [ ] Insert a hyperlink (`<a>` tag)
+- [:white_check_mark:] Insert a hyperlink (`<a>` tag)
 
 ## 7. Button
 - [:white_check_mark:] Add a clickable button

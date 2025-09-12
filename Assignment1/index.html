@@ -12,7 +12,7 @@
         <div class="header-container">
             <div class="header-left">
                 <div class="logo-icon">
-                    <img src="school_40dp_FFFFFF_FILL0_wght400_GRAD0_opsz40.svg" alt="MyTimetable Logo">
+                    <img src="resources/school_48dp_FFFFFF_FILL0_wght400_GRAD0_opsz48.svg" alt="MyTimetable Logo">
             </div>
             <div class="header-text">
                 <h1 class="app-title">MyTimetable</h1>
@@ -21,18 +21,18 @@
             </div>
             <div class="header-right">
                 <button class="header-login-btn" id="headerLoginBtn">
-                    <svg class="login-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
-                        <polyline points="10,17 15,12 10,7"></polyline>
-                        <line x1="15" y1="12" x2="3" y2="12"></line>
-                    </svg>
+                    <img
+                    src="resources/login_30dp_FFFFFF_FILL0_wght300_GRAD0_opsz24.svg"
+                    alt="Login Icon"
+                    class="login-icon"
+                    >
                     Login
                 </button>
             </div>
         </div>
     </header>
 
-    <div class="login">
+    <aside class="login">
         <!-- todo: add login section -->
         <label>Email
             <input name="email" type="email" placeholder="you@northeastern.edu" />
@@ -43,7 +43,11 @@
         </label>
 
         <button>Login</button>
-    </div>
+        
+        <div class="login-footer">
+            <p>Don't have an account? <a href="#" class="register-link">Register here</a></p>
+        </div>
+    </aside>
 
     <div class="flex-container">
         <div class="container" id="left-column">
@@ -127,20 +131,17 @@
         </div>
 
         <div class="container" id="right-column">
-            <aside class="timetable-container">
+            <div class="timetable-container">
                 <div class="timetable-header-section">
                     <h2>My Timetable</h2>
                     <button class="settings-btn" id="settingsBtn">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="settings-icon">
-                            <circle cx="12" cy="12" r="3"></circle>
-                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                        </svg>
-                        Settings
+                        <img src="resources/settings_24dp_FFFFFF_FILL0_wght300_GRAD0_opsz24.svg" alt="Settings Icon" class="settings-icon" width="20" height="20">
+                        <span>Settings</span>
                     </button>
                 </div>
                 
-                <!-- todo: addSettings Panel -->
-                <div class="settings-panel" id="settingsPanel" style="display: block;">
+                <!-- Settings Panel -->
+                <aside class="settings-panel" id="settingsPanel" style="display: block;">
                     <div class="settings-content">
                         <h3>Timetable Settings</h3>
                         <div class="settings-form">
@@ -175,7 +176,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </aside>
                 
                 <div class="timetable" id="timetable">
                     <div class="timetable-header">
@@ -197,7 +198,7 @@
                         <div class="day-column" data-day="Saturday"></div>
                     </div>
                 </div>
-            </aside>
+            </div>
         </div>
     </div>
 
