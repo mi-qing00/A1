@@ -1259,7 +1259,7 @@ html {
 
         #B6E2A1 20%, 
         #8bc34a 60%, 
-        #5a8a6a 100%);
+        #387a3f 100%);
 }
 
 .course-block[style*="#87CEEB"] {
@@ -1267,21 +1267,21 @@ html {
 
         #87CEEB 20%, 
         #5dade2 60%, 
-        #4a7b9a 100%);
+        #3b619d 100%);
 }
 
 .course-block[style*="#FEBE8C"] {
     background: linear-gradient(130deg, 
         #FEBE8C 20%, 
         #f39c12 60%, 
-        #b8730e 100%);
+        #c47f19 100%);
 }
 
 .course-block[style*="#F7A4A4"] {
     background: linear-gradient(130deg,  
-        #F7A4A4 20%, 
-        #e74c3c 60%, 
-        #b85a5a 100%);
+        #f88e8e 20%, 
+        #dc5c4e 60%, 
+        #c35050 100%);
 }
 
 /* Course Delete Button */
