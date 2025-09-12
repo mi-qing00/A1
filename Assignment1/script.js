@@ -61,11 +61,27 @@ document.addEventListener('DOMContentLoaded', function() {
 document.addEventListener('DOMContentLoaded', function() {
     const settingsBtn = document.getElementById('settingsBtn');
     const settingsPanel = document.getElementById('settingsPanel');
+    const cancelSettingsBtn = document.getElementById('cancelSettings');
     
     if (settingsBtn && settingsPanel) {
         settingsBtn.addEventListener('click', function() {
             const isVisible = settingsPanel.style.display !== 'none';
-            settingsPanel.style.display = isVisible ? 'none' : 'block';
+            
+            if (isVisible) {
+                settingsPanel.style.display = 'none';
+                settingsBtn.classList.remove('active');
+            } else {
+                settingsPanel.style.display = 'block';
+                settingsBtn.classList.add('active');
+            }
+        });
+    }
+    
+    // Close settings panel when cancel button is clicked
+    if (cancelSettingsBtn && settingsPanel) {
+        cancelSettingsBtn.addEventListener('click', function() {
+            settingsPanel.style.display = 'none';
+            settingsBtn.classList.remove('active');
         });
     }
 });
