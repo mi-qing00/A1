@@ -979,13 +979,6 @@ nav {
     transform: translateY(1px);
 }
 
-.tab-button:focus-visible {
-    outline: none;
-    ring: 2px;
-    ring-color: var(--primary-color);
-    ring-offset: 2px;
-}
-
 .tab-icon {
     width: 16px;
     height: 16px;
@@ -1008,4 +1001,119 @@ html {
 
 .help {
     scroll-margin-top: 80px;
+}
+
+/* Course List Styles */
+.course-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    transition: all 0.2s;
+}
+
+.course-item:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-1px);
+}
+
+.course-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.course-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.course-info h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+    flex: 1;
+}
+
+.course-code-tag {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    border: 1px solid;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.course-code-tag:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+
+.course-details {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Remove the old course-color class since we're using tags now */
+.course-color {
+    display: none;
+}
+
+/* Timetable Course Blocks */
+.course-block {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    border-radius: 4px;
+    padding: 0.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.course-block-content {
+    color: var(--text-primary);
+    font-size: 0.75rem;
+    line-height: 1.2;
+}
+
+.course-code {
+    font-weight: 600;
+    margin-bottom: 0.125rem;
+}
+
+.course-title {
+    font-weight: 500;
+    margin-bottom: 0.125rem;
+}
+
+.course-location {
+    color: var(--text-secondary);
+    font-size: 0.625rem;
+}
+
+.course-time {
+    color: var(--text-secondary);
+    font-size: 0.625rem;
+}
+
+/* Time axis styling */
+.time-slot {
+    height: calc(100% / 13);
+    border-bottom: 1px solid var(--border);
+    padding: 0.25rem 0.5rem;
+    display: flex;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    min-height: 30px;
 }

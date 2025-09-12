@@ -134,7 +134,39 @@
             <article class="course-list-container">
                 <h2>Course List</h2>
                 <div class="course-list" id="courseList">
-                    <p class="empty-message">No courses yet, please add courses</p>
+                    <div class="course-item">
+                        <div class="course-info">
+                            <div class="course-header">
+                                
+                                <div class="course-code-tag" style="background-color: #C0EEE4; color: #2d5a4a; border-color: #a8d5c4;">CSYE 6200</div>
+                            </div>
+                            <h4>Object-Oriented Design</h4>
+                            <p class="course-details">Hayden Hall 221 • Monday 1:35 PM - 4:55 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-info">
+                            <div class="course-header">
+                                
+                                
+                                <div class="course-code-tag" style="background-color: #FF9E9E; color: #8b2635; border-color: #ffb3b3;">ENCP 6000</div>
+                            </div>
+                            <h4>Career Management for Engineers</h4>
+                            <p class="course-details">Behrakis 030 • Friday 1:35 PM - 3:15 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-info">
+                            <div class="course-header">
+                                
+                                <div class="course-code-tag" style="background-color: #B6E2A1; color: #4a6b3a; border-color: #9dd47a;">INFO 6150</div>
+                            </div>
+                            <h4>Web Design & UX Engineering</h4>
+                            <p class="course-details">Shillman 105 • Saturday 1:00 PM - 4:30 PM</p>
+                        </div>
+                    </div>
                 </div>
             </article>
         </div>
@@ -233,7 +265,7 @@
             <section class="help-section">
                 <h3>Frequently Asked Questions</h3>
                 <div class="faq-container">
-                    <div class="faq-item">
+                    <div class="faq-item active">
                         <button class="faq-question">
                             <span>How do I add a new course?</span>
                             <img src="resources/keyboard_arrow_down_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg" alt="Chevron Down" class="faq-icon" width="20" height="20">
@@ -243,7 +275,7 @@
                         </div>
                     </div>
 
-                    <div class="faq-item">
+                    <div class="faq-item active">
                         <button class="faq-question">
                             <span>Can I edit or delete courses?</span>
                             <img src="resources/keyboard_arrow_down_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg" alt="Chevron Down" class="faq-icon" width="20" height="20">
@@ -253,7 +285,7 @@
                         </div>
                     </div>
 
-                    <div class="faq-item">
+                    <div class="faq-item active">
                         <button class="faq-question">
                             <span>How do I customize my timetable view?</span>
                             <img src="resources/keyboard_arrow_down_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg" alt="Chevron Down" class="faq-icon" width="20" height="20">
@@ -263,13 +295,13 @@
                         </div>
                     </div>
 
-                    <div class="faq-item">
+                    <div class="faq-item active">
                         <button class="faq-question">
-                            <span>Is my data saved automatically?</span>
+                            <span>How are courses positioned in the timetable?</span>
                             <img src="resources/keyboard_arrow_down_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg" alt="Chevron Down" class="faq-icon" width="20" height="20">
                         </button>
                         <div class="faq-answer">
-                            <p>Yes, all your courses and settings are automatically saved in your browser's local storage. Your timetable will be restored when you return to the page.</p>
+                            <p>Courses are positioned in the timetable using precise time calculations. The timetable is divided into 13 time slots from 8:00 AM to 8:00 PM. Each course block's position is calculated based on its start time relative to 8:00 AM, and its height represents the duration. For example, a course from 1:35 PM to 4:55 PM will be positioned at approximately 43% from the top and have a height of about 26% of the total grid height.</p>
                         </div>
                     </div>
                 </div>
@@ -301,8 +333,6 @@
             <p>&copy; 2025 MyTimetable. All rights reserved.</p>
         </div>
     </footer>
-
-    <script src="script.js"></script>
 
 </body>
 </html>
