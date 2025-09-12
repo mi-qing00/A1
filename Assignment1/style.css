@@ -1095,41 +1095,127 @@ html {
     display: none;
 }
 
-/* Timetable Course Blocks */
-.course-block {
+/* Timetable Course Blocks - Improved Style */
+/* Course Block Wrapper */
+.course-block-wrapper {
     position: absolute;
-    left: 2px;
-    right: 2px;
-    border-radius: 4px;
-    padding: 0.25rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    padding: 0.1rem 0; /* Thin top and bottom gaps */
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden; /* Prevent any overflow */
+}
+
+.course-block {
+    position: relative;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 100%; /* Fill wrapper height exactly */
+    margin: 0;
+    pointer-events: auto;
+    overflow: hidden; /* Prevent content overflow */
+    box-sizing: border-box; /* Include padding in height calculation */
+}
+
+/* Update existing course-block styles */
+.course-block {
+    border-radius: 6px;
+    padding-top: 0.8rem;
+    padding: 0.8rem 0.5rem 0.5rem 0.5rem; /* Internal margin for content */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     z-index: 10;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, var(--course-bg, #B6E2A1), var(--course-bg-dark, #9dd47a));
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box; /* Include padding in height calculation */
+}
+
+.course-block:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .course-block-content {
-    color: var(--text-primary);
-    font-size: 0.75rem;
-    line-height: 1.2;
+    color: white;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: 100%; /* Fill block height */
+    overflow: hidden; /* Prevent content overflow */
+    box-sizing: border-box; /* Include any margins in height calculation */
 }
 
 .course-code {
     font-weight: 600;
-    margin-bottom: 0.125rem;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0; /* Don't shrink course code */
 }
 
 .course-title {
-    font-weight: 500;
-    margin-bottom: 0.125rem;
+    font-weight: 400;
+    font-size: 0.8rem;
+    margin-bottom: 0.25rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0; /* Don't shrink course title */
+}
+
+.course-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    font-size: 1rem;
+    opacity: 0.9;
+    color: white;
+    flex: 1; /* Take remaining space */
+    overflow: hidden; /* Prevent content overflow */
+    min-height: 0; /* Allow flex shrinking */
 }
 
 .course-location {
-    color: var(--text-secondary);
-    font-size: 0.625rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 500;
+    flex-shrink: 0; /* Don't shrink location */
+}
+
+.course-location::before {
+    content: "";
+    font-size: 0.7rem;
 }
 
 .course-time {
-    color: var(--text-secondary);
-    font-size: 0.625rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 500;
+    flex-shrink: 0; /* Don't shrink time */
+}
+
+.course-time::before {
+    content: "🕐";
+    font-size: 0.7rem;
+}
+
+/* Course-specific gradient backgrounds */
+.course-block[style*="#B6E2A1"] {
+    background: linear-gradient(135deg, #B6E2A1, #8bc34a);
+}
+
+.course-block[style*="#87CEEB"] {
+    background: linear-gradient(135deg, #87CEEB, #5dade2);
+}
+
+.course-block[style*="#FEBE8C"] {
+    background: linear-gradient(135deg, #FEBE8C, #f39c12);
+}
+
+.course-block[style*="#F7A4A4"] {
+    background: linear-gradient(135deg, #F7A4A4, #e74c3c);
 }
 
